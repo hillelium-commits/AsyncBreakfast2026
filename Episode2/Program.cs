@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Threading;
 
 class Toast { }
@@ -9,7 +10,15 @@ class Kitchen
 {
     static void Main()
     {
+        Stopwatch timer = Stopwatch.StartNew();
+
         MakeBreakfast();
+
+        timer.Stop();
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.BackgroundColor = ConsoleColor.DarkYellow;
+        Console.WriteLine($"breakfast took {timer.Elapsed.TotalSeconds:0.0} seconds");
+        Console.ResetColor();
     }
 
     public static void MakeBreakfast()
