@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Threading;
+using System.Threading.Tasks;
 
 class Toast { }
 class Coffee { }
@@ -8,11 +9,11 @@ class Coffee { }
 
 class Kitchen
 {
-    static void Main()
+    static async Task Main()
     {
         Stopwatch timer = Stopwatch.StartNew();
 
-        MakeBreakfast();
+        await MakeBreakfast();
 
         timer.Stop();
         Console.ForegroundColor = ConsoleColor.White;
@@ -21,21 +22,23 @@ class Kitchen
         Console.ResetColor();
     }
 
-    public static void MakeBreakfast()
+    public static async Task MakeBreakfast()
     {
-        PrepareIngredients();
-        Toast toast = MakeToast();
-        Coffee coffee = PrepareDrink();
+        await PrepareIngredients();
+        Task<Toast> tToast = MakeToast();
+        Task<Coffee> tCoffee = PrepareDrink();
+        Toast toast = await tToast;
+        Coffee cofi = await tCoffee;
     }
 
-    static void PrepareIngredients()
+    static async Task PrepareIngredients()
     {
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkGreen;
         Console.WriteLine("ingredients started");
         Console.ResetColor();
 
-        Thread.Sleep(2000);
+        await Task.Delay(2000);
 
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkGreen;
@@ -43,14 +46,14 @@ class Kitchen
         Console.ResetColor();
     }
 
-    static Toast MakeToast()
+    static async Task<Toast> MakeToast()
     {
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkRed;
         Console.WriteLine("toast started");
         Console.ResetColor();
 
-        Thread.Sleep(3000);
+        await Task.Delay(3000);
 
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkRed;
@@ -60,14 +63,14 @@ class Kitchen
         return new Toast();
     }
 
-    static void HeatWater()
+    static async Task HeatWater()
     {
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkMagenta;
         Console.WriteLine("water started");
         Console.ResetColor();
 
-        Thread.Sleep(2000);
+        await Task.Delay(2000);
 
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkMagenta;
@@ -75,9 +78,9 @@ class Kitchen
         Console.ResetColor();
     }
 
-    static Coffee PrepareDrink()
+    static async Task<Coffee> PrepareDrink()
     {
-        HeatWater();
+        await HeatWater();
 
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkCyan;
