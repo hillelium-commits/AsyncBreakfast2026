@@ -87,7 +87,7 @@ class Kitchen
         Console.WriteLine("drink started");
         Console.ResetColor();
 
-        Thread.Sleep(1000);
+        await Task.Delay(1000);
 
         Console.ForegroundColor = ConsoleColor.White;
         Console.BackgroundColor = ConsoleColor.DarkCyan;
